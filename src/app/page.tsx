@@ -5,10 +5,67 @@ import Footer from "@/components/layout/Footer";
 import InquiryBuilder from "@/components/home/InquiryBuilder";
 import ServiceStack from "@/components/home/ServiceStack";
 import TrafficSim from "@/components/home/TrafficSim";
+import { COMPANY } from "@/constants/company";
 import { PRODUCTS } from "@/constants/products";
 
 // 같은 페이지가 다른 도메인으로도 열려, 검색엔진에 대표 주소를 알린다.
 export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+// 화면에 보이는 회사 소개. 답변 엔진이 그대로 인용할 수 있게 한 문단으로 둔다.
+const ABOUT =
+  "데브펍(DevPub)은 웹·모바일 앱 개발, B2B SaaS 구축, 클라우드 아키텍처 설계를 맡는 IT 개발·컨설팅 회사입니다. 기획부터 개발, 배포와 운영까지 한 팀이 함께하며, 음식 사진으로 먹은 양과 영양을 기록하는 앱 끼니핏을 직접 만들어 운영합니다.";
+
+const ORG_ID = `${COMPANY.website}/#organization`;
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": ORG_ID,
+      name: COMPANY.name,
+      alternateName: "데브펍",
+      legalName: COMPANY.legalName,
+      url: `${COMPANY.website}/`,
+      logo: `${COMPANY.website}/apple-icon.png`,
+      email: COMPANY.email,
+      description: ABOUT,
+      foundingDate: String(COMPANY.foundedYear),
+      taxID: COMPANY.businessRegistrationNumber,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: COMPANY.address,
+        addressCountry: "KR",
+      },
+      contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: COMPANY.email },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${COMPANY.website}/#website`,
+      url: `${COMPANY.website}/`,
+      name: COMPANY.name,
+      alternateName: "데브펍",
+      inLanguage: "ko-KR",
+      publisher: { "@id": ORG_ID },
+    },
+    // 끼니핏 랜딩(kkinifit.com)의 같은 앱 노드와 @id를 맞춘다.
+    ...PRODUCTS.flatMap((p) =>
+      p.url
+        ? [
+            {
+              "@type": "MobileApplication",
+              "@id": `${p.url}#app`,
+              name: p.name,
+              url: p.url,
+              description: p.description,
+              applicationCategory: "HealthApplication",
+              operatingSystem: "iOS, Android",
+              publisher: { "@id": ORG_ID },
+            },
+          ]
+        : [],
+    ),
+  ],
+};
 
 function HeroSection() {
   return (
@@ -89,6 +146,7 @@ function ServicesSection() {
         <h2 className="max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-6xl">
           화면부터 인프라까지, 제품의 모든 층을 만듭니다
         </h2>
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{ABOUT}</p>
         <ServiceStack />
       </div>
     </section>
@@ -112,6 +170,10 @@ function ContactSection() {
 export default function HomePage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }}
+      />
       <Header />
       <main className="flex-1">
         <HeroSection />

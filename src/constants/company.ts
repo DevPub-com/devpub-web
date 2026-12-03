@@ -11,5 +11,5 @@ export const COMPANY = {
   website: "https://devpub.co.kr",
   foundedYear: 2026,
   description:
-    "DevPub는 확장 가능하고 안정적인 아키텍처를 설계하는 엔터프라이즈 IT 개발 및 컨설팅 전문 기업입니다.",
+    "데브펍(DevPub)은 웹·앱 개발, B2B SaaS, 클라우드 아키텍처를 설계·구축하는 IT 개발 및 컨설팅 기업입니다. 기획부터 운영까지 함께합니다.",
 } as const;

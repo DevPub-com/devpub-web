@@ -3,6 +3,8 @@ import { IBM_Plex_Sans_KR } from "next/font/google";
 import "./globals.css";
 import { COMPANY } from "@/constants/company";
 
+const TITLE = `데브펍 DevPub | 웹·앱 개발, B2B SaaS, 클라우드 아키텍처`;
+
 const plexKr = IBM_Plex_Sans_KR({
   variable: "--font-plex-kr",
   weight: ["400", "700"],
@@ -13,7 +15,7 @@ const plexKr = IBM_Plex_Sans_KR({
 export const metadata: Metadata = {
   metadataBase: new URL(COMPANY.website),
   title: {
-    default: `${COMPANY.name} | 엔터프라이즈 IT 개발 · 컨설팅`,
+    default: TITLE,
     template: `%s | ${COMPANY.name}`,
   },
   description: COMPANY.description,
@@ -33,12 +35,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ko_KR",
     siteName: COMPANY.name,
-    title: `${COMPANY.name} | 엔터프라이즈 IT 개발 · 컨설팅`,
+    title: TITLE,
     description: COMPANY.description,
   },
   robots: {
     index: true,
     follow: true,
+    "max-image-preview": "large",
   },
 };
 
